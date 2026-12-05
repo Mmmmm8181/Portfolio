@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harry M. | Game Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="loader" id="loader">
+        <div class="loader-ring"><i class="fa-solid fa-gamepad"></i></div>
+        <p>LOADING...</p>
+        <div class="loader-bar"><span></span></div>
+    </div>
+
+    <div class="main" id="home">
+
+        <div class="navbar">
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT ME</a></li>
+                <li><a href="#achievements">ACHIEVEMENTS</a></li>
+                <li><a href="contact.html" data-transition>CONTACT</a></li>
+            </ul>
+        </div>
+
+        <div class="hero">
+
+            <div class="info">
+                <h3>Hi, I'm</h3>
+                <h1>Harry M. Masarap</h1>
+                <h2 class="typing"><span id="typing-text"></span><span class="cursor"></span></h2>
+
+                <div class="buttons">
+                    <a href="#achievements" class="btn btn-primary">
+                        <span class="btn-icon"><i class="fa-solid fa-trophy"></i></span>
+                        View Achievements
+                    </a>
+
+                    <a href="contact.html" class="btn btn-outline" data-transition>
+                        <span class="btn-icon"><i class="fa-solid fa-envelope"></i></span>
+                        Contact Me
+                        <i class="fa-solid fa-arrow-right arrow"></i>
+                    </a>
+                </div>
+
+                <div class="socials">
+                    <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="profile">
+                <img src="pic/bankai.jpg" alt="Harry M">
+            </div>
+
+        </div>
+
+        <section class="about" id="about">
+            <h1>About Me</h1>
+            <p>
+                My name is Harry M. Masarap, and I am an 18-year-old
+                passionate game developer. I was born in Riyadh, Saudi
+                Arabia, and lived there for 15 years before moving to
+                the Philippines when I was in Grade 10.
+            </p>
+            <p>
+                Today I'm studying at the University of the Cordilleras
+                in Baguio City, where I'm building my skills and working
+                toward a career in game development.
+            </p>
+            <p>
+                I love turning ideas into playable worlds, from game
+                mechanics and level design to the small details that
+                make a game feel fun. I'm always learning new tools and
+                techniques, and I'm excited to keep growing and share
+                my projects here.
+            </p>
+        </section>
+
+        <section class="achievements" id="achievements">
+            <h1>Achievements</h1>
+
+            <div class="award">
+                <h2>High Honors</h2>
+                <p class="award-grade">Grade 12 | S.Y. 2025-2026</p>
+                <p>International Colleges for Excellence</p>
+            </div>
+
+            <div class="award">
+                <h2>High Honors</h2>
+                <p class="award-grade">Grade 11 | S.Y. 2024-2025</p>
+                <p>International Colleges for Excellence</p>
+            </div>
+
+            <div class="award">
+                <h2>High Honors</h2>
+                <p class="award-grade">Grade 10 | S.Y. 2023-2024</p>
+                <p>International Colleges for Excellence</p>
+            </div>
+
+            <div class="award">
+                <h2>High Honors</h2>
+                <p class="award-grade">Grade 7 | S.Y. 2020-2021</p>
+                <p>Palm Crest International Highschool</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Typing animation
+        const words = ["Computer Science Student", "Game Developer"];
+        const typingEl = document.getElementById("typing-text");
+        let wordIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function type() {
+            const word = words[wordIndex];
+
+            if (!deleting) {
+                charIndex++;
+                typingEl.textContent = word.slice(0, charIndex);
+                if (charIndex === word.length) {
+                    deleting = true;
+                    setTimeout(type, 1500);
+                    return;
+                }
+                setTimeout(type, 90);
+            } else {
+                charIndex--;
+                typingEl.textContent = word.slice(0, charIndex);
+                if (charIndex === 0) {
+                    deleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                    setTimeout(type, 400);
+                    return;
+                }
+                setTimeout(type, 45);
+            }
+        }
+        type();
+    </script>
+
+</body>
+</html>

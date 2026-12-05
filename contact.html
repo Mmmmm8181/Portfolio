@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Harry M.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="loader" id="loader">
+        <div class="loader-ring"><i class="fa-solid fa-gamepad"></i></div>
+        <p>LOADING...</p>
+        <div class="loader-bar"><span></span></div>
+    </div>
+
+    <div class="main">
+
+        <div class="navbar">
+            <ul>
+                <li><a href="index.html" data-transition>HOME</a></li>
+                <li><a href="index.html#about" data-transition>ABOUT ME</a></li>
+                <li><a href="index.html#achievements" data-transition>ACHIEVEMENTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+
+        <section class="contact">
+            <h1>Contact Me</h1>
+            <p class="contact-sub">Get in touch. Let's build something together.</p>
+
+            <div class="contact-grid">
+
+                <div class="contact-info">
+                    <div class="socials">
+                        <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+
+                    <h4>EMAIL</h4>
+                    <p id="email-text"></p>
+
+                    <h4>PHONE</h4>
+                    <p>+63 900 000 0000</p>
+
+                    <h4>LOCATION</h4>
+                    <p>Baguio City, Philippines</p>
+
+                    <a href="index.html" class="btn btn-outline back-btn" data-transition>
+                        <span class="btn-icon"><i class="fa-solid fa-arrow-left"></i></span>
+                        Back to Home
+                    </a>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <label for="name">NAME</label>
+                    <input type="text" id="name" placeholder="Your name" required>
+
+                    <label for="email">EMAIL</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+
+                    <label for="phone">PHONE NUMBER</label>
+                    <input type="tel" id="phone" placeholder="Your number" required>
+
+                    <label for="message">MESSAGE</label>
+                    <textarea id="message" rows="6" placeholder="Write your message..." required></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon"><i class="fa-solid fa-paper-plane"></i></span>
+                        Send Message
+                    </button>
+                </form>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // CHANGE THIS to your real email. It shows on the page and receives the form message.
+        const MY_EMAIL = "youremail@gmail.com";
+        document.getElementById("email-text").textContent = MY_EMAIL;
+
+        // Opens the visitor's email app with the message filled in
+        document.getElementById("contact-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const message = document.getElementById("message").value;
+
+            const subject = encodeURIComponent("Portfolio message from " + name);
+            const body = encodeURIComponent(
+                message + "\n\nName: " + name + "\nEmail: " + email + "\nPhone: " + phone
+            );
+            window.location.href = "mailto:" + MY_EMAIL + "?subject=" + subject + "&body=" + body;
+        });
+    </script>
+
+</body>
+</html>
